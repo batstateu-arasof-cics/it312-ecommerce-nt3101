@@ -3,7 +3,6 @@
 namespace App\Modules\Orders\Http\Controllers;
 
 use App\Contracts\OrderServiceInterface;
-use App\Contracts\PaymentServiceInterface;
 use App\Contracts\ShippingServiceInterface;
 use App\Http\Controllers\Controller;
 use App\Modules\Orders\Models\Order;
@@ -23,13 +22,11 @@ class AdminOrderController extends Controller
     public function show(
         Order $order,
         ShippingServiceInterface $shipping,
-        PaymentServiceInterface $payments,
     ) {
         $order->load(['user', 'items']);
-        $shipment = $shipping->getByOrder($order->id);
-        $payment = $payments->getByOrder($order->id);
+        $shipment = $shipping->getTracking($order->id);
 
-        return view('orders::show', compact('order', 'shipment', 'payment'));
+        return view('orders::show', compact('order', 'shipment'));
     }
 
     public function updateStatus(Request $request, Order $order, OrderServiceInterface $orders)

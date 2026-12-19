@@ -35,9 +35,9 @@
     <div class="bg-white p-4 rounded shadow text-sm">
         <h2 class="font-semibold mb-2">Payment</h2>
         <p class="uppercase font-medium">{{ $order->payment_method }}</p>
-        @if ($payment)
-            <p class="text-gray-600 capitalize mt-1">Status: {{ $payment->status }}</p>
-        @endif
+        <p class="text-gray-600 capitalize mt-1">
+            Status: {{ in_array($order->status, [\App\Modules\Orders\Models\Order::PAID, \App\Modules\Orders\Models\Order::SHIPPED, \App\Modules\Orders\Models\Order::COMPLETED], true) ? 'Paid' : ucfirst($order->status) }}
+        </p>
     </div>
 
     <div class="bg-white p-4 rounded shadow text-sm">

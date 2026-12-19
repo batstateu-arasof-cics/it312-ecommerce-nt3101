@@ -90,7 +90,7 @@ class OrdersTest extends TestCase
 
     public function test_admin_can_view_orders_and_update_status(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['role' => 'admin']);
         $customer = User::factory()->create();
 
         $order = Order::create([
