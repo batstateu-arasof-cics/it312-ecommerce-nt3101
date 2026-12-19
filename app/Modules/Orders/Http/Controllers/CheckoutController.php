@@ -9,6 +9,7 @@ use App\Contracts\ShippingServiceInterface;
 use App\Contracts\UserServiceInterface;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use RuntimeException;
 
 class CheckoutController extends Controller
 {
@@ -39,9 +40,12 @@ class CheckoutController extends Controller
             'voucher_code' => ['nullable', 'string', 'max:50'],
         ]);
 
-        // TODO (Orders team): re-check stock for every item before creating the order (CatalogServiceInterface::isAvailable)
+        try {
+            $order = $orders->createFromCart($request->user()->id, $data);
+        } catch (RuntimeException $e) {
+            return redirect()->route('checkout.show')->with('error', $e->getMessage());
+        }
 
-        $order = $orders->createFromCart($request->user()->id, $data);
         $payment = $payments->createPayment($order, $data['payment_method']);
 
         if ($payment->checkout_url) {
