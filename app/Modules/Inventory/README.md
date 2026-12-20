@@ -71,4 +71,4 @@ None yet.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| 2026-12-20 | Implemented Must 1 stock restoration and Must 2 low-stock event dispatching. Added Inventory service feature tests. | Symhond20 |
+| 2026-12-20 | Implemented Must 1 stock restoration and Must 2 low-stock event dispatching. Added Inventory service feature tests. | — | Symhond20 |
