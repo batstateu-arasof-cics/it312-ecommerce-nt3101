@@ -16,6 +16,10 @@
                 <p class="text-sm mb-4">₱{{ number_format($item->product->price, 2) }}</p>
                 <div class="flex items-center gap-4">
                     <a href="{{ route('catalog.show', $item->product) }}" class="underline text-sm">View</a>
+                    <form method="POST" action="{{ route('wishlist.move', $item->product) }}">
+                        @csrf
+                        <button type="submit" class="text-sm underline">Move to cart</button>
+                    </form>
                     <form method="POST" action="{{ route('wishlist.remove', $item) }}">
                         @csrf
                         @method('DELETE')
