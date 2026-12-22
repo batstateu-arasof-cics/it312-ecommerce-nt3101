@@ -79,4 +79,4 @@ php -S localhost:9000 mock-gateway/index.php   # the gateway, http://localhost:9
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| 2026-12-22 | Must 1: payment return pages (`/payments/success`, `/payments/failed`) showing order number and status | TBD | @benidickorcio-sudo |
+| 2026-12-22 | Must 1: payment return pages (`/payments/success`, `/payments/failed`) showing order number and status | #35 | @benidickorcio-sudo |
