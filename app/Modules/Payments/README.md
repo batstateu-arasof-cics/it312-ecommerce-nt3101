@@ -26,9 +26,9 @@ Cash on delivery and online payment through a payment gateway. This semester the
 
 **Your work: Must items (graded)**
 - [ ] 1. Return pages `/payments/success` and `/payments/failed` the gateway redirects to, showing the order number and status
-- [ ] 2. Webhook signature check in `WebhookController`: reject with 401 unless `X-Mock-Signature` matches (`hash_equals`)
-- [ ] 3. `handleWebhook()`: find the payment, update it once (ignore repeats), fire `PaymentConfirmed` on success
-- [ ] 4. Feature tests: online checkout with `Http::fake()`, valid and invalid webhook signatures, repeated webhook
+- [x] 2. Webhook signature check in `WebhookController`: reject with 401 unless `X-Mock-Signature` matches (`hash_equals`)
+- [x] 3. `handleWebhook()`: find the payment, update it once (ignore repeats), fire `PaymentConfirmed` on success
+- [x] 4. Feature tests: online checkout with `Http::fake()`, valid and invalid webhook signatures, repeated webhook
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] "Pay again" button for a pending online order
@@ -38,10 +38,10 @@ Cash on delivery and online payment through a payment gateway. This semester the
 | Method | Parameters | Returns | Status |
 | --- | --- | --- | --- |
 | `createPayment` | `Order $order, string $method` (cod, online) | `Payment` | Done |
-| `handleWebhook` | `array $payload` | `void` | **Must 3** (logs only) |
+| `handleWebhook` | `array $payload` | `void` | Done |
 
 ## Events
-- Fires: `PaymentConfirmed` (Must 3)
+- Fires: `PaymentConfirmed` when a `checkout.paid` webhook updates a pending payment to paid
 - Listens to: none
 
 ## Dependencies used
@@ -77,3 +77,4 @@ php -S localhost:9000 mock-gateway/index.php   # the gateway, http://localhost:9
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-22 | Must 2–4: webhook `X-Mock-Signature` verification (401 on mismatch), `handleWebhook()` idempotent payment update + `PaymentConfirmed`, feature tests (online checkout `Http::fake()`, signatures, repeated webhook) | TBD | @benidickorcio-sudo |
