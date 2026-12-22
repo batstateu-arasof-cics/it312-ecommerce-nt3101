@@ -12,8 +12,21 @@ class ProductController extends Controller
     {
         $products = Product::active()->with('category')->latest()->paginate(12);
         $categories = Category::orderBy('name')->get();
+        $category = null;
 
-        return view('catalog::index', compact('products', 'categories'));
+        return view('catalog::index', compact('products', 'categories', 'category'));
+    }
+
+    public function category(Category $category)
+    {
+        $products = Product::active()
+            ->where('category_id', $category->id)
+            ->with('category')
+            ->latest()
+            ->paginate(12);
+        $categories = Category::orderBy('name')->get();
+
+        return view('catalog::index', compact('products', 'categories', 'category'));
     }
 
     public function show(Product $product)
@@ -22,6 +35,4 @@ class ProductController extends Controller
 
         return view('catalog::show', compact('product'));
     }
-
-    // TODO (Catalog team): category page, e.g. category(Category $category)
 }
