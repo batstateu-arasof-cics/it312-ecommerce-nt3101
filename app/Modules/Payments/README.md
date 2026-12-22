@@ -77,4 +77,4 @@ php -S localhost:9000 mock-gateway/index.php   # the gateway, http://localhost:9
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| 2026-12-22 | Must 2–4: webhook `X-Mock-Signature` verification (401 on mismatch), `handleWebhook()` idempotent payment update + `PaymentConfirmed`, feature tests (online checkout `Http::fake()`, signatures, repeated webhook) | TBD | @benidickorcio-sudo |
+| 2026-12-22 | Must 2–4: webhook `X-Mock-Signature` verification (401 on mismatch), `handleWebhook()` idempotent payment update + `PaymentConfirmed`, feature tests (online checkout `Http::fake()`, signatures, repeated webhook) | #36 | @benidickorcio-sudo |
