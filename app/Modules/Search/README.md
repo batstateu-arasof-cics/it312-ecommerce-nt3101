@@ -24,8 +24,8 @@ Keyword search, filters (category, price range, rating), sorting, and pagination
 > - [x] Paginated results page
 
 **Your work: Must items (graded)**
-- [ ] 1. Category filter
-- [ ] 2. Price range filter (min, max)
+- [x] 1. Category filter
+- [x] 2. Price range filter (min, max)
 - [ ] 3. Sorting: price low–high, high–low, newest
 - [ ] 4. Filter inputs that keep their values, validated in `SearchController` + feature tests combining filters
 
@@ -36,7 +36,7 @@ Keyword search, filters (category, price range, rating), sorting, and pagination
 ## Interface provided — `App\Contracts\SearchServiceInterface`
 | Method | Parameters | Returns | Status |
 | --- | --- | --- | --- |
-| `search` | `string $query, array $filters, int $perPage = 12` | `LengthAwarePaginator` of `Product` | Keyword only; filters **to do** |
+| `search` | `string $query, array $filters, int $perPage = 12` | `LengthAwarePaginator` of `Product` | Keyword, category, and price filters |
 
 ## Events
 - Fires: none
@@ -57,10 +57,11 @@ None.
 | GET | `/search` | `SearchController@index` | — |
 
 ## Setup and testing
-- Manual test: `/search?q=coffee`
-- Automated tests:
+- Manual test: `/search?q=coffee`, then combine a category with minimum and maximum prices.
+- Automated tests: `php artisan test --filter=SearchFiltersTest`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-21 | Added category and price-range filters with retained form values and feature tests. | Pending | Group 4 |

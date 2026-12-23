@@ -25,8 +25,8 @@ Categories, product listing, product detail page, and admin product management w
 > - [x] `CatalogService::getProduct()` and `isAvailable()`
 
 **Your work: Must items (graded)**
-- [ ] 1. Category page (`/categories/{slug}`) and working links in the sidebar
-- [ ] 2. Admin product list, create, edit, deactivate (`/admin/products`) with validation (price > 0, unique slug from name)
+- [x] 1. Category page (`/categories/{slug}`) and working links in the sidebar
+- [x] 2. Admin product list, create, edit, deactivate (`/admin/products`) with validation (price > 0, unique slug from name)
 - [ ] 3. Product image upload to `storage/app/public/products`; update `Product::imageUrl()`
 - [ ] 4. Admin category create, edit, delete + feature tests for the admin pages
 
@@ -63,14 +63,22 @@ Categories, product listing, product detail page, and admin product management w
 | Method | URI | Controller@action | Middleware |
 | --- | --- | --- | --- |
 | GET | `/products` | `ProductController@index` | — |
+| GET | `/categories/{category:slug}` | `ProductController@category` | — |
 | GET | `/products/{product:slug}` | `ProductController@show` | — |
+| GET | `/admin/products` | `AdminProductController@index` | auth, admin |
+| GET | `/admin/products/create` | `AdminProductController@create` | auth, admin |
+| POST | `/admin/products` | `AdminProductController@store` | auth, admin |
+| GET | `/admin/products/{product}/edit` | `AdminProductController@edit` | auth, admin |
+| PUT | `/admin/products/{product}` | `AdminProductController@update` | auth, admin |
+| PATCH | `/admin/products/{product}/deactivate` | `AdminProductController@deactivate` | auth, admin |
 
 ## Setup and testing
 - Seeded data: 4 categories, 12 products
-- Manual test: open `/products`, open a product, check price and stock
-- Automated tests:
+- Manual test: open `/products`, follow a category link, then sign in as `admin@shop.test` and use `/admin/products` to create, edit, and deactivate a product.
+- Automated tests: `php artisan test --filter=CategoryPageTest` and `php artisan test --filter=AdminProductsTest`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-21 | Added category browsing and admin product management with validation and feature tests. | Pending | Group 4 |
