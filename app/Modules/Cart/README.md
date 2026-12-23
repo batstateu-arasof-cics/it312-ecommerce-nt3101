@@ -23,14 +23,14 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 > - [x] `CartService::getItems()`, `getSubtotal()`, `clear()`
 
 **Your work: Must items (graded)**
-- [ ] 1. Stock check when adding (`CatalogServiceInterface::isAvailable`)
-- [ ] 2. Update quantity, with ownership check
-- [ ] 3. Remove item, with ownership check
-- [ ] 4. Wishlist: add/remove on the product page and a wishlist page + feature tests (stock limit, another user's item gives 403)
+- [x] 1. Stock check when adding (`CatalogServiceInterface::isAvailable`)
+- [x] 2. Update quantity, with ownership check
+- [x] 3. Remove item, with ownership check
+- [x] 4. Wishlist: add/remove on the product page and a wishlist page + feature tests (stock limit, another user's item gives 403)
 
 **Your work: Stretch items (bonus, after all Musts)**
-- [ ] Move a wishlist item to the cart
-- [ ] Cart item count in the nav (coordinate with Platform team; layout is shared)
+- [x] Move a wishlist item to the cart
+- [] Cart item count in the nav (coordinate with Platform team; layout is shared)
 
 ## Interface provided — `App\Contracts\CartServiceInterface`
 | Method | Parameters | Returns | Status |
