@@ -53,7 +53,7 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 ## Database
 | Table | Columns | Migration file |
 | --- | --- | --- |
-| `cart_items` | user_id, product_id, quantity (unique user+product) | `database/migrations/2026_01_02_000400_create_cart_tables.php` |
+| `cart_items` | user_id, product_id, quantity (unique user+product) | `app/Modules/Cart/database/migrations/2026_01_02_000400_create_cart_tables.php` |
 | `wishlist_items` | user_id, product_id (unique user+product) | same file |
 
 ## Routes
@@ -61,12 +61,19 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 | --- | --- | --- | --- |
 | GET | `/cart` | `CartController@index` | auth |
 | POST | `/cart/{product}` | `CartController@add` | auth |
+| PATCH | `/cart/items/{item}` | `CartController@update` | auth |
+| DELETE | `/cart/items/{item}` | `CartController@remove` | auth |
+| GET | `/wishlist` | `WishlistController@index` | auth |
+| POST | `/wishlist/{product}` | `WishlistController@toggle` | auth |
+| DELETE | `/wishlist/items/{item}` | `WishlistController@remove` | auth |
+| POST | `/wishlist/{product}/move-to-cart` | `WishlistController@moveToCart` | auth |
 
 ## Setup and testing
 - Manual test: log in as `customer@shop.test`, add two products, open `/cart`
-- Automated tests:
+- Automated tests: `php artisan test --filter=CartWishlistTest`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
+| 2026-12-23 | Must 1-4 + move-to-cart | #39 | @multigames4ever-cmd |
 | | Starter code from instructor | — | Instructor |
