@@ -3,7 +3,13 @@
 @section('title', 'Cart')
 
 @section('content')
-<h1 class="text-2xl font-bold mb-6">Your cart</h1>
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Your cart</h1>
+    <div class="flex items-center gap-4">
+        @include('cart::partials.cart-nav-count')
+        <a href="{{ route('wishlist.index') }}" class="underline">Wishlist</a>
+    </div>
+</div>
 
 @if ($items->isEmpty())
     <p>Your cart is empty. <a href="{{ route('catalog.index') }}" class="underline">Continue shopping</a></p>
@@ -17,11 +23,22 @@
                 <tr class="border-b">
                     <td class="p-3">{{ $item->product->name }}</td>
                     <td class="p-3">₱{{ number_format($item->product->price, 2) }}</td>
-                    {{-- TODO (Cart team): quantity input that submits to cart.update --}}
-                    <td class="p-3">{{ $item->quantity }}</td>
+                    <td class="p-3">
+                        <form method="POST" action="{{ route('cart.update', $item) }}" class="flex items-center gap-2">
+                            @csrf
+                            @method('PATCH')
+                            <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" class="w-20 border rounded px-2 py-1">
+                            <button type="submit" class="text-sm underline">Update</button>
+                        </form>
+                    </td>
                     <td class="p-3 text-right">₱{{ number_format($item->lineTotal(), 2) }}</td>
-                    {{-- TODO (Cart team): remove button that submits to cart.remove --}}
-                    <td class="p-3"></td>
+                    <td class="p-3">
+                        <form method="POST" action="{{ route('cart.remove', $item) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-sm text-red-700 underline">Remove</button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
