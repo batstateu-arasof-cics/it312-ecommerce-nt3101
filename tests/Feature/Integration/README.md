@@ -47,4 +47,4 @@ Integration tests written, review comments, merge history, release notes and dem
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| 2026-12-23 | Must 2: enabled `CancelOrderFlowTest`; added `OnlinePaymentFlowTest` (online checkout → signed webhook → payment and order paid, replay ignored, failed payment) and `LowStockDashboardFlowTest` (order reaches threshold → `StockLow` → product on admin dashboard). Updated `CHANGELOG.md` v0.1 notes and `docs/FAQ.md` setup entries | TBD | @keldigno |
+| 2026-12-23 | Must 2: enabled `CancelOrderFlowTest`; added `OnlinePaymentFlowTest` (online checkout → signed webhook → payment and order paid, replay ignored, failed payment) and `LowStockDashboardFlowTest` (order reaches threshold → `StockLow` → product on admin dashboard). Updated `CHANGELOG.md` v0.1 notes and `docs/FAQ.md` setup entries | #37 | @keldigno |
