@@ -14,8 +14,6 @@ use Tests\TestCase;
  *
  * Flow: customer places an order -> customer cancels -> stock comes back.
  * Modules: Orders (Orders team), Inventory (Inventory team). Notifications is not assigned in NT 3101.
- *
- * It is skipped until those teams merge their Must items. Remove the markTestSkipped() line then.
  */
 class CancelOrderFlowTest extends TestCase
 {
@@ -25,8 +23,6 @@ class CancelOrderFlowTest extends TestCase
 
     public function test_cancelling_an_order_restores_stock_and_notifies_the_customer(): void
     {
-        $this->markTestSkipped('Enable after Orders team Must 2 and Inventory team Must 1 are merged.');
-
         // Arrange: a customer with one order for 2 units
         $customer = User::where('email', 'customer@shop.test')->first();
         $product = Product::first();
