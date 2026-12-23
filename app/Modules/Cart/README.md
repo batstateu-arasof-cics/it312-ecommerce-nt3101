@@ -30,7 +30,7 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [x] Move a wishlist item to the cart
-- [] Cart item count in the nav (coordinate with Platform team; layout is shared)
+- [ ] Cart item count in the nav (coordinate with Platform team; layout is shared)
 
 ## Interface provided — `App\Contracts\CartServiceInterface`
 | Method | Parameters | Returns | Status |
