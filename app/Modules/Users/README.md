@@ -6,7 +6,7 @@
 ## Team — Group 6
 | | |
 | --- | --- |
-| Group GitHub account | _not set yet: add it in your first PR_ |
+| Group GitHub account | DImLight-web |
 | Members | Bascuguin Kurt Cyruz 
 Alexis Jonson
 Idio Aaron
@@ -22,20 +22,20 @@ Registration, login/logout, password reset, roles (customer/admin), profile, and
 > [!NOTE]
 > **Already done in the starter: do not rebuild these.** Read this code first; your work builds on it.
 >
-> - [✔️] Login, register, logout
-> - [✔️] `admin` middleware
-> - [✔️] `addresses` table and `Address` model
-> - [✔️] `UserService::find()` and `currentUser()`
+> - [X] Login, register, logout
+> - [X] `admin` middleware
+> - [X] `addresses` table and `Address` model
+> - [X] `UserService::find()` and `currentUser()`
 
 **Your work: Must items (graded)**
-- [✔️] 1. Forgot password and reset password pages (table `password_reset_tokens` exists; mail goes to the log)
-- [✔️] 2. Profile page: edit name, email and password
-- [✔️] 3. Address book: list, add, edit, delete, set one default
-- [✔️] 4. `UserService::getDefaultAddress()` (Orders team and Shipping team need this) + feature tests for login, register and addresses
+- [X] 1. Forgot password and reset password pages (table `password_reset_tokens` exists; mail goes to the log)
+- [X] 2. Profile page: edit name, email and password
+- [X] 3. Address book: list, add, edit, delete, set one default
+- [X] 4. `UserService::getDefaultAddress()` (Orders team and Shipping team need this) + feature tests for login, register and addresses
 
 **Your work: Stretch items (bonus, after all Musts)**
-- [x] Email verification
-- [x] Admin user list with role change
+- [ ] Email verification
+- [ ] Admin user list with role change
 
 ## Interface provided — `App\Contracts\UserServiceInterface`
 | Method | Parameters | Returns | Status |
