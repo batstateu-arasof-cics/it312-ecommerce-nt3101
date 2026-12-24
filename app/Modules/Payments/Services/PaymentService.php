@@ -3,6 +3,7 @@
 namespace App\Modules\Payments\Services;
 
 use App\Contracts\PaymentServiceInterface;
+use App\Events\PaymentConfirmed;
 use App\Modules\Orders\Models\Order;
 use App\Modules\Payments\Gateway\GatewayClient;
 use App\Modules\Payments\Models\Payment;
@@ -41,12 +42,38 @@ class PaymentService implements PaymentServiceInterface
 
     public function handleWebhook(array $payload): void
     {
-        // The controller has already checked the signature (TODO Payments team, Must 2).
-        // TODO (Payments team, Must 3):
-        // 1. Find the payment: Payment::where('gateway_reference', $payload['data']['id'])
-        // 2. Ignore it if the payment is already paid or failed (gateways may send the same webhook twice)
-        // 3. 'checkout.paid'   -> status = paid, paid_at = now(), then PaymentConfirmed::dispatch($payment)
-        //    'checkout.failed' -> status = failed
-        Log::info('Payment webhook received', $payload);
+        // The controller has already checked the signature (WebhookController).
+        $reference = $payload['data']['id'] ?? null;
+        $type = $payload['type'] ?? null;
+
+        if (! is_string($reference) || $reference === '') {
+            Log::warning('Payment webhook is missing the checkout id', $payload);
+
+            return;
+        }
+
+        $payment = Payment::where('gateway_reference', $reference)->first();
+
+        if (! $payment) {
+            Log::warning('Payment webhook for an unknown checkout', $payload);
+
+            return;
+        }
+
+        // Gateways may send the same webhook twice; only the first one counts.
+        if (in_array($payment->status, [Payment::PAID, Payment::FAILED], true)) {
+            return;
+        }
+
+        if ($type === 'checkout.paid') {
+            $payment->update([
+                'status' => Payment::PAID,
+                'paid_at' => now(),
+            ]);
+
+            PaymentConfirmed::dispatch($payment);
+        } elseif ($type === 'checkout.failed') {
+            $payment->update(['status' => Payment::FAILED]);
+        }
     }
 }
