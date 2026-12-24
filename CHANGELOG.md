@@ -12,6 +12,7 @@ Maintained by Platform team. One section per release tag on `develop`: v0.1 (wee
 - [Orders] Order detail page, customer cancel for pending orders, admin order list with status updates, stock re-check before placing an order (#29)
 - [Inventory] Restore stock once when an order is cancelled; fire `StockLow` when a sale takes stock to or below the threshold (#30)
 - [Dashboard] Orders by status, top 5 products, date-range sales report, CSV export, admin menu partial, and feature tests (#31)
+- [Users] Forgot/reset password pages, profile editing, address book with default address, `getDefaultAddress` service, and feature tests (#32)
 - [Cart] Update quantity and remove cart items, wishlist page/toggle/remove, move wishlist item to cart, and stock-limit/ownership tests (#39)
 - [Catalog][Search] Category pages, admin product management, category and price-range filters (#34)
 - [Payments] Payment success and failed return pages (#35)
