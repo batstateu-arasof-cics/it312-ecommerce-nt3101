@@ -5,13 +5,31 @@ namespace Tests\Feature\Users;
 use App\Models\User;
 use App\Modules\Users\Models\Address;
 use App\Modules\Users\Services\UserService;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class UsersFeatureTest extends TestCase
 {
     use RefreshDatabase;
+
+    private function createAddress(User $user, bool $default = false): Address
+    {
+        return Address::create([
+            'user_id' => $user->id,
+            'recipient' => 'Juan Dela Cruz',
+            'phone' => '09171234567',
+            'street' => '123 Rizal Street',
+            'barangay' => 'San Isidro',
+            'city' => 'Lian',
+            'province' => 'Batangas',
+            'region' => 'CALABARZON',
+            'postal_code' => '4216',
+            'is_default' => $default,
+        ]);
+    }
 
     public function test_customer_can_login(): void
     {
@@ -71,15 +89,8 @@ class UsersFeatureTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $first = Address::factory()->create([
-            'user_id' => $user->id,
-            'is_default' => true,
-        ]);
-
-        $second = Address::factory()->create([
-            'user_id' => $user->id,
-            'is_default' => false,
-        ]);
+        $first = $this->createAddress($user, true);
+        $second = $this->createAddress($user);
 
         $this->actingAs($user)
             ->patch(route('account.addresses.default', $second))
@@ -101,9 +112,7 @@ class UsersFeatureTest extends TestCase
         $owner = User::factory()->create();
         $otherUser = User::factory()->create();
 
-        $address = Address::factory()->create([
-            'user_id' => $owner->id,
-        ]);
+        $address = $this->createAddress($owner);
 
         $this->actingAs($otherUser)
             ->put(route('account.addresses.update', $address), [
@@ -120,18 +129,116 @@ class UsersFeatureTest extends TestCase
     {
         $user = User::factory()->create();
 
-        Address::factory()->create([
-            'user_id' => $user->id,
-            'is_default' => false,
-        ]);
-
-        $defaultAddress = Address::factory()->create([
-            'user_id' => $user->id,
-            'is_default' => true,
-        ]);
+        $this->createAddress($user);
+        $defaultAddress = $this->createAddress($user, true);
 
         $result = (new UserService())->getDefaultAddress($user->id);
 
         $this->assertEquals($defaultAddress->id, $result->id);
+    }
+
+    // MUST 1: Forgot password request
+
+    public function test_customer_can_request_password_reset_link(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create([
+            'email' => 'resetcustomer@example.com',
+        ]);
+
+        $this->post(route('password.email'), [
+            'email' => $user->email,
+        ])->assertSessionHas('status');
+
+        Notification::assertSentTo(
+            $user,
+            ResetPassword::class
+        );
+    }
+
+    // MUST 1: Reset password using token
+
+    public function test_customer_can_reset_password(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create([
+            'email' => 'resetcustomer@example.com',
+            'password' => Hash::make('oldpassword123'),
+        ]);
+
+        $this->post(route('password.email'), [
+            'email' => $user->email,
+        ]);
+
+        $token = null;
+
+        Notification::assertSentTo(
+            $user,
+            ResetPassword::class,
+            function ($notification) use (&$token) {
+                $token = $notification->token;
+                return true;
+            }
+        );
+
+        $this->assertNotNull($token);
+
+        $this->post(route('password.update'), [
+            'token' => $token,
+            'email' => $user->email,
+            'password' => 'newpassword123',
+            'password_confirmation' => 'newpassword123',
+        ])->assertRedirect(route('login'));
+
+        $this->assertTrue(
+            Hash::check('newpassword123', $user->fresh()->password)
+        );
+    }
+
+    // MUST 2: Update profile information
+
+    public function test_customer_can_update_profile_information(): void
+    {
+        $user = User::factory()->create([
+            'name' => 'Old Name',
+            'email' => 'oldemail@example.com',
+        ]);
+
+        $this->actingAs($user)
+            ->put(route('account.update'), [
+                'name' => 'Updated Customer',
+                'email' => 'updated@example.com',
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'name' => 'Updated Customer',
+            'email' => 'updated@example.com',
+        ]);
+    }
+
+    // MUST 2: Change account password
+
+    public function test_customer_can_change_password(): void
+    {
+        $user = User::factory()->create([
+            'password' => Hash::make('oldpassword123'),
+        ]);
+
+        $this->actingAs($user)
+            ->put(route('account.update'), [
+                'name' => $user->name,
+                'email' => $user->email,
+                'password' => 'newpassword123',
+                'password_confirmation' => 'newpassword123',
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->assertTrue(
+            Hash::check('newpassword123', $user->fresh()->password)
+        );
     }
 }

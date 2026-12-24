@@ -22,10 +22,10 @@ Registration, login/logout, password reset, roles (customer/admin), profile, and
 > [!NOTE]
 > **Already done in the starter: do not rebuild these.** Read this code first; your work builds on it.
 >
-> - [x] Login, register, logout
-> - [x] `admin` middleware
-> - [x] `addresses` table and `Address` model
-> - [x] `UserService::find()` and `currentUser()`
+> - [✔️] Login, register, logout
+> - [✔️] `admin` middleware
+> - [✔️] `addresses` table and `Address` model
+> - [✔️] `UserService::find()` and `currentUser()`
 
 **Your work: Must items (graded)**
 - [ ✔️] 1. Forgot password and reset password pages (table `password_reset_tokens` exists; mail goes to the log)
