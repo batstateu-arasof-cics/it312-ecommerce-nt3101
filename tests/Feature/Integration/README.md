@@ -25,8 +25,8 @@ Platform team owns the integration of all modules. It reviews, tests and merges 
 > - [x] Branch rules set up by the instructor (only Platform team can merge into `develop`)
 
 **Your work: Must items (graded)**
-- [ ] 1. Review every PR within **24 hours** using the PR checklist: merge, or "Request changes" with a written reason
-- [ ] 2. Three integration tests: enable `CancelOrderFlowTest`, plus online payment → order paid (Orders and Payments teams) and low stock → admin dashboard (Orders and Inventory teams). Notifications, Shipping and Reviews are not assigned in this section, so leave them out of your tests
+- [x] 1. Review every PR within **24 hours** using the PR checklist: merge, or "Request changes" with a written reason (all module PRs reviewed and merged: #29, #30, #31, #32, #34, #35, #36 and #39; Platform PR #37 ready and awaiting instructor review/merge)
+- [x] 2. Three integration tests: enable `CancelOrderFlowTest`, plus online payment → order paid (Orders and Payments teams) and low stock → admin dashboard (Orders and Inventory teams). Notifications, Shipping and Reviews are not assigned in this section, so leave them out of your tests
 - [ ] 3. Two releases on `develop`: `v0.1` at the week-2 checkpoint and `v1.0` for the final demo, each with notes in `CHANGELOG.md`
 - [ ] 4. Run the checkpoint and final demos from a fresh clone (`migrate:fresh --seed`), and keep `docs/FAQ.md` updated with every setup problem a team hits
 
@@ -47,3 +47,4 @@ Integration tests written, review comments, merge history, release notes and dem
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-23 | Must 2: enabled `CancelOrderFlowTest`; added `OnlinePaymentFlowTest` (online checkout → signed webhook → payment and order paid, replay ignored, failed payment) and `LowStockDashboardFlowTest` (order reaches threshold → `StockLow` → product on admin dashboard). Updated `CHANGELOG.md` v0.1 notes and `docs/FAQ.md` setup entries | #37 | @keldigno |
