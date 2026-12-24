@@ -34,7 +34,7 @@ Registration, login/logout, password reset, roles (customer/admin), profile, and
 - [X] 4. `UserService::getDefaultAddress()` (Orders team and Shipping team need this) + feature tests for login, register and addresses
 
 **Your work: Stretch items (bonus, after all Musts)**
-- [ ] Email verification
+- [ ] Email verification- Test result: 11 passed, 1 skipped (41 assertions).
 - [ ] Admin user list with role change
 
 ## Interface provided — `App\Contracts\UserServiceInterface`
@@ -42,7 +42,7 @@ Registration, login/logout, password reset, roles (customer/admin), profile, and
 | --- | --- | --- | --- |
 | `find` | `int $id` | `?User` | Done |
 | `currentUser` | — | `?User` | Done |
-| `getDefaultAddress` | `int $userId` | `?Address` | **To do** (returns null) |
+| `getDefaultAddress` | `int` | `?Address` | Done |
 
 ## Events
 - Fires: Laravel PasswordReset event when a password is successfully reset
@@ -81,7 +81,7 @@ None.
 - Seeded accounts: `admin@shop.test` / `password`, `customer@shop.test` / `password`
 - Manual test: register a new account, log out, log in again, open `/admin` as the customer (expect 403).
 - Automated tests: `php artisan test`
-- Test result: 11 passed, 1 skipped (41 assertions).
+- Test result: 61 passed, 1 skipped (286 assertions).
 - Password reset: request a reset link using the forgot-password page, then open the link from `storage/logs/laravel.log`.
 - Profile: open `/account` and test updating the name, email, and password.
 - Address book: open `/account/addresses` and test adding, editing, deleting, and setting a default address.
@@ -90,4 +90,4 @@ None.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| 2026-12-20 | Implemented password reset, profile management, address book, default address service, and feature tests. | Pending | Group 6 |
+| 2026-12-20 | Implemented password reset, profile management, address book, default address service, and feature tests. | #32 | Group 6 |
