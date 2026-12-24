@@ -28,7 +28,7 @@ The admin home page (`/admin`): sales figures, orders by status, top products, l
 - [x] 1. Orders by status and top 5 products by quantity sold on the dashboard
 - [x] 2. Sales report page with a date range (`/admin/reports/sales`)
 - [x] 3. CSV export of the report
-- [ ] 4. Admin menu partial (`dashboard::partials.admin-menu`) other teams add their links to + feature tests (403 for customers, figures match orders)
+- [x] 4. Admin menu partial (`dashboard::partials.admin-menu`) other teams add their links to + feature tests (403 for customers, figures match orders)
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Daily sales chart (Chart.js from a CDN)
@@ -59,7 +59,7 @@ None.
 | --- | --- | --- | --- |
 | GET | `/admin` | `DashboardController@index` | auth, admin |
 | GET | `/admin/reports/sales` | `DashboardController@report` | auth, admin |
-| GET | `/admin/reports/sales/export` | `DashboardController@report` | auth, admin |
+| GET | `/admin/reports/sales/export` | `DashboardController@export` | auth, admin |
 
 ## Setup and testing
 - Manual test: log in as `admin@shop.test`, open `/admin`; place an order as the customer and refresh
@@ -71,10 +71,11 @@ None.
 - PHP syntax checks for DashboardController.php, ReportService.php, and routes.php — passed.
 - php artisan view:cache — passed.
 - php artisan view:clear — passed.
+- `php artisan test` — passed (46 tests, 241 assertions; 1 integration test skipped pending Orders Must 2 and Inventory Must 1).
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
 | 2026-12-20 | Implemented Must 1 and Must 2: orders by status, top 5 products, and date-range sales report. Added CSV export and Admin Menu partial. | — | Symhond20 |
-
+| 2026-12-24 | Added Dashboard feature tests for status counts, top 5 products, date-range filtering, CSV export, and customer access restrictions. Fixed date-range filtering in sales summaries. | — | Symhond20 |

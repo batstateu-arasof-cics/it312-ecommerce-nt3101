@@ -15,6 +15,8 @@ class ReportService implements ReportServiceInterface
             ->when($to, fn ($q) => $q->whereDate('created_at', '<=', $to));
         
         $ordersByStatus = Order::query()
+            ->when($from, fn ($q) => $q->whereDate('created_at', '>=', $from))
+            ->when($to, fn ($q) => $q->whereDate('created_at', '<=', $to))
             ->selectRaw('status, COUNT(*) as total')
             ->groupBy('status')
             ->pluck('total', 'status')
@@ -24,6 +26,8 @@ class ReportService implements ReportServiceInterface
             ->join('orders', 'order_items.order_id', '=', 'orders.id')
             ->join('products', 'order_items.product_id', '=', 'products.id')
             ->where('orders.status', '!=', Order::CANCELLED)
+            ->when($from, fn ($q) => $q->whereDate('orders.created_at', '>=', $from))
+            ->when($to, fn ($q) => $q->whereDate('orders.created_at', '<=', $to))
             ->selectRaw('products.id, products.name, SUM(order_items.quantity) as quantity_sold')
             ->groupBy('products.id', 'products.name')
             ->orderByDesc('quantity_sold')
