@@ -25,7 +25,7 @@ Platform team owns the integration of all modules. It reviews, tests and merges 
 > - [x] Branch rules set up by the instructor (only Platform team can merge into `develop`)
 
 **Your work: Must items (graded)**
-- [x] 1. Review every PR within **24 hours** using the PR checklist: merge, or "Request changes" with a written reason (all open PRs reviewed; #30, #34, #35, #36, #39 and #29 merged; #31 and #32 have written change requests awaiting author fixes)
+- [x] 1. Review every PR within **24 hours** using the PR checklist: merge, or "Request changes" with a written reason (all open PRs reviewed; #29, #30, #31, #34, #35, #36 and #39 merged; #32 has a written change request awaiting author fixes)
 - [x] 2. Three integration tests: enable `CancelOrderFlowTest`, plus online payment → order paid (Orders and Payments teams) and low stock → admin dashboard (Orders and Inventory teams). Notifications, Shipping and Reviews are not assigned in this section, so leave them out of your tests
 - [ ] 3. Two releases on `develop`: `v0.1` at the week-2 checkpoint and `v1.0` for the final demo, each with notes in `CHANGELOG.md`
 - [ ] 4. Run the checkpoint and final demos from a fresh clone (`migrate:fresh --seed`), and keep `docs/FAQ.md` updated with every setup problem a team hits
