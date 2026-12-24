@@ -6,7 +6,7 @@
 ## Team — Group 6
 | | |
 | --- | --- |
-| Group GitHub account | DImLight-web |
+| Group GitHub account | DimLight-web |
 | Members | Bascuguin Kurt Cyruz 
 Alexis Jonson
 Idio Aaron
