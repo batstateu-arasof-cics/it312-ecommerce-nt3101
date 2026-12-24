@@ -5,9 +5,16 @@ namespace App\Modules\Users\Models;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Database\Factories\AddressFactory;
 
 class Address extends Model
 {
+    use HasFactory;
+    protected static function newFactory()
+{
+    return AddressFactory::new();
+}
     protected $fillable = [
         'user_id', 'recipient', 'phone', 'street', 'barangay',
         'city', 'province', 'region', 'postal_code', 'is_default',
